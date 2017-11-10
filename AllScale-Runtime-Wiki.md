@@ -13,9 +13,9 @@ https://stellar-group.github.io/hpx/docs/html/hpx.html
 
 ***
 
-**Build instructions for AllScale Runtime (MacOS, Linux)**
+### Build instructions for AllScale Runtime (MacOS, Linux)
 
 Once HPX has been built, you need to checkout the current master of the AllScale runtime:
 
-**git clone https://github.com/allscale/allscale_runtime.git**
+`git clone https://github.com/allscale/allscale_runtime.git`
 
