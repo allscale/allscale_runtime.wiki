@@ -32,7 +32,7 @@ Fork the AllScale Runtime source on GitHub, or clone/download the sources.
 
 
 ````bash
-git clone https://github.com/allscale/allscale_runtime.git`
+git clone https://github.com/allscale/allscale_runtime.git
 
 ````
 
