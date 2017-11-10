@@ -1,3 +1,4 @@
+# Installation
 
 The AllScale runtime uses CMAKE as underlying build tool,
 being familiar with the basic usage CMAKE is recommended.
