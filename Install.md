@@ -40,7 +40,8 @@ git clone https://github.com/allscale/allscale_runtime.git
 
 ## Running the Setup
 
-The SDK comes with a setup utility that performs the initial setup of the CMake infrastructure.
+The AllScale Runtime uses CMake to configure and generate the required makefiles.
+
 ````bash
 cd allscale_runtime
 ````
@@ -56,6 +57,8 @@ cmake -DHPX_DIR="your_hpx_build_path/lib/cmake/HPX" -DCMAKE_CXX_FLAGS="$CXX_FLAG
    
 ````
 
+For further options please have a look at the CMake documentation and the CMake  scripts of the AllScale runtime.
+
 
 
 ## Building and Testing
@@ -64,6 +67,13 @@ To test whether the environment is set up properly, build everything and run a t
 ````bash
 make -j4
 cd tests/performance/stream
+````
+
+Setting environment variables enables/disables certain AllScale  Runtime  features:
+
+````bash
+export ALLSCALE_RESILIENCE=0
+export ALLSCALE_MONITOR=0
 ````
 
 
