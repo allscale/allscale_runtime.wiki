@@ -42,17 +42,23 @@ git clone https://github.com/allscale/allscale_runtime.git`
 
 The SDK comes with a setup utility that performs the initial setup of the CMake infrastructure.
 ````bash
-cd name-of-your-repo
-scripts/setup/run project-name
+cd allscale_runtime
 ````
-Afterwards, the following example source files have been generated
 ````bash
-./code/app/include/project-name/app/answer.h  # <- header
-./code/app/src/answer.cpp                     # <- source
-./code/app/src/project-name.cxx               # <- executable source
-./code/app/test/answer_test.cc                # <- unit test source
+mkdir build
 ````
-along with a few CMake files for building and testing.
+````bash
+cd build
+````
+
+````bash
+cmake -DHPX_DIR=$HPX_DIR/lib/cmake/HPX -DCMAKE_CXX_FLAGS="$CXX_FLAGS" \
+    -DALLSCALE_API_DIR=$HOME/programming/allscale_api \
+    -DALLSCALE_WITH_TESTS=TRUE ../src
+   
+````
+
+
 
 ## Building and Testing
 
@@ -86,11 +92,6 @@ Once HPX has been built, you need to checkout the current master of the AllScale
 
 Then, create a build directory
 
-`cd allscale_runtime`
-
-`mkdir build`
-
-`cd build`
 
 Let CMAKE handle configuration of the build:
 
