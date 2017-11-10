@@ -52,8 +52,8 @@ cd build
 ````
 
 ````bash
-cmake -DHPX_DIR=$HPX_DIR/lib/cmake/HPX -DCMAKE_CXX_FLAGS="$CXX_FLAGS" \
-    -DALLSCALE_API_DIR=$HOME/programming/allscale_api \
+cmake -DHPX_DIR=your_hpx_path/lib/cmake/HPX -DCMAKE_CXX_FLAGS="$CXX_FLAGS" \
+    -DALLSCALE_API_DIR=your_allscale_api_path \
     -DALLSCALE_WITH_TESTS=TRUE ../src
    
 ````
