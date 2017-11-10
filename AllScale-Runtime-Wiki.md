@@ -18,8 +18,11 @@ https://stellar-group.github.io/hpx/docs/html/hpx.html
 Once HPX has been built, you need to checkout the current master of the AllScale runtime:
 
 `git clone https://github.com/allscale/allscale_runtime.git`
+
 `cd allscale_runtime`
+
 `mkdir build`
+
 `cd build`
 
 
