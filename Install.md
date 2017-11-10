@@ -52,9 +52,7 @@ cd build
 ````
 
 ````bash
-cmake -DHPX_DIR=your_hpx_path/lib/cmake/HPX -DCMAKE_CXX_FLAGS="$CXX_FLAGS" \
-    -DALLSCALE_API_DIR=your_allscale_api_path \
-    -DALLSCALE_WITH_TESTS=TRUE ../src
+cmake -DHPX_DIR="your_hpx_build_path/lib/cmake/HPX" -DCMAKE_CXX_FLAGS="$CXX_FLAGS"     -DALLSCALE_API_DIR=your_allscale_api_repository_path     -DALLSCALE_WITH_TESTS=TRUE ..
    
 ````
 
@@ -62,38 +60,13 @@ cmake -DHPX_DIR=your_hpx_path/lib/cmake/HPX -DCMAKE_CXX_FLAGS="$CXX_FLAGS" \
 
 ## Building and Testing
 
-To test whether the environment is set up properly, build everything and run the tests
+To test whether the environment is set up properly, build everything and run a test
 ````bash
-mkdir build
-cd build
-cmake ../code
 make -j4
-ctest -j4
-````
-Optionally change the compiler for cmake if necessary. Note: When changing compilers or compiler flags, we recommend clearing the build directory completely before rebuilding.
-````bash
-CXX="g++-6" CC="gcc-6" cmake ../code
-````
-The build directory structure resembles the source directory structure.
-````bash
-build/app/project-name               # <- executable
-build/app/ut_answer_test             # <- unit test
+cd tests/performance/stream
 ````
 
 
-
-
-
-### Build instructions for AllScale Runtime (MacOS, Linux)
-
-Once HPX has been built, you need to checkout the current master of the AllScale runtime:
-
-
-
-Then, create a build directory
-
-
-Let CMAKE handle configuration of the build:
 
 
 
