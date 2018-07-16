@@ -8,3 +8,8 @@ https://gist.github.com/KADichev/ff510fc1431556b725c9f00a274d9faa
 `sudo ./b2 install -a toolset=gcc-arm architecture=arm abi=aapcs address-model=64 -j20 --prefix=/opt/cross/boost`
 * * Download hwloc 1.11.3 (later hwloc is not binary compatible and will fail with HPX!) and cross-compile it for ARM:
   `CC=/opt/cross/bin/aarch64-linux-gcc CXX=/opt/cross/bin/aarch64-linux-g++  ./configure --prefix=/opt/cross/hwloc --host=aarch64-unknown-linux-gnu`
+* Download and configure HPX to cross-compile:
+* * `git clone https://github.com/STEllAR-GROUP/hpx.git`
+* * `cmake -DHWLOC_LIBRARY=/opt/cross/hwloc/lib/libhwloc.so  -DHWLOC_INCLUDE_DIR=/opt/cross/hwloc/include  -DCMAKE_C_COMPILER=/opt/cross/bin/aarch64-linux-gcc -DCMAKE_CXX_COMPILER=/opt/cross/bin/aarch64-linux-g++ -DHPX_WITH_GENERIC_CONTEXT_COROUTINES=On -DHPX_WITH_STATIC_LINKING=On -DHPX_WITH_FAULT_TOLERANCE=ON -DBOOST_DIR=/opt/cross/boost/ -DBOOST_ROOT=/opt/cross/boost -DHPX_WITH_MALLOC=system -DBOOST_UNDERLYING_THREAD_LIBRARY=/opt/cross/aarch64-linux/lib/libpthread.so  -DHPX_WITH_DYNAMIC_HPX_MAIN=Off ..`
+* * You may get an error during compile in file hpx/hpx/util/plugin/detail/dll_dlopen.hpp
+    If you do, add a missing include #include <linux/limits.h>
