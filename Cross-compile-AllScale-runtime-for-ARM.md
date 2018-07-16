@@ -15,6 +15,6 @@ https://gist.github.com/KADichev/ff510fc1431556b725c9f00a274d9faa
     If you do, add a missing include #include <linux/limits.h>
 * Clone AllScale API and AllScale runtime
 * Compile AllScale runtime `cmake -DCMAKE_C_COMPILER=/opt/cross/bin/aarch64-linux-gcc -DCMAKE_CXX_COMPILER=/opt/cross/bin/aarch64-linux-g++  -DHPX_DIR=/home/kdichev/hpx/build/lib/cmake/HPX/ -DALLSCALE_API_DIR=/home/kdichev/allscale_api ..`
-* * Note I currently get an error in one file, but my hello world compiles .... -> /home/kdichev/allscale_api/code/api/include/allscale/api/core/impl/reference/runtime_predictor.h:20:23: fatal error: x86intrin.h: No such file or directory
+* * I currently get a partial error during cross-compilation, but my hello world compiles .... -> /home/kdichev/allscale_api/code/api/include/allscale/api/core/impl/reference/runtime_predictor.h:20:23: fatal error: x86intrin.h: No such file or directory
  #include <x86intrin.h>
 
