@@ -1,7 +1,8 @@
 *  GCC cross-compiler for ARM:
 Install it from your Debian/Ubuntu distro:
 
-``
+: gcc-aarch64-linux-gnu
+: g++-aarch64-linux-gnu
 
 https://gist.github.com/KADichev/ff510fc1431556b725c9f00a274d9faa
 
