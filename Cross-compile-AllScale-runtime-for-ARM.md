@@ -1,5 +1,7 @@
 *  GCC cross-compiler for ARM:
-Charles Gillan prepared the script for compiling GCC 6.4.0 into /opt/cross. Scripts are kindly provided by Charles here:
+Install it from your Debian/Ubuntu distro:
+
+``
 
 https://gist.github.com/KADichev/ff510fc1431556b725c9f00a274d9faa
 
@@ -10,10 +12,26 @@ https://gist.github.com/KADichev/ff510fc1431556b725c9f00a274d9faa
   `CC=/opt/cross/bin/aarch64-linux-gcc CXX=/opt/cross/bin/aarch64-linux-g++  ./configure --prefix=/opt/cross/hwloc --host=aarch64-unknown-linux-gnu ; sudo make install`
 * Download and configure HPX to cross-compile:
 * * `git clone https://github.com/STEllAR-GROUP/hpx.git`
-* * `cmake -DHWLOC_LIBRARY=/opt/cross/hwloc/lib/libhwloc.so  -DHWLOC_INCLUDE_DIR=/opt/cross/hwloc/include  -DCMAKE_C_COMPILER=/opt/cross/bin/aarch64-linux-gcc -DCMAKE_CXX_COMPILER=/opt/cross/bin/aarch64-linux-g++ -DHPX_WITH_GENERIC_CONTEXT_COROUTINES=On -DHPX_WITH_STATIC_LINKING=On -DHPX_WITH_FAULT_TOLERANCE=ON -DBOOST_DIR=/opt/cross/boost/ -DBOOST_ROOT=/opt/cross/boost -DHPX_WITH_MALLOC=system -DBOOST_UNDERLYING_THREAD_LIBRARY=/opt/cross/aarch64-linux/lib/libpthread.so  -DHPX_WITH_DYNAMIC_HPX_MAIN=Off ..`
+* * Edit CMakeLists.txt for cross compilation to contain following lines:
+
++set(CMAKE_SYSTEM_NAME Linux)
++set(CMAKE_SYSTEM_PROCESSOR aarch64)
++
++set(CMAKE_SYSROOT /)
++
++set(CMAKE_C_COMPILER aarch64-linux-gnu-gcc)
++set(CMAKE_CXX_COMPILER aarch64-linux-gnu-g++)
++set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -static")
++
++set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM NEVER)
++set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY)
++set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
++set(CMAKE_FIND_ROOT_PATH_MODE_PACKAGE ONLY)
+
+* * `cmake -DHWLOC_LIBRARY=/opt/cross/hwloc/lib/libhwloc.so  -DHWLOC_INCLUDE_DIR=/opt/cross/hwloc/include  -DHPX_WITH_GENERIC_CONTEXT_COROUTINES=On -DHPX_WITH_STATIC_LINKING=On -DHPX_WITH_FAULT_TOLERANCE=ON -DBOOST_DIR=/opt/cross/boost/ -DBOOST_ROOT=/opt/cross/boost -DHPX_WITH_MALLOC=jemalloc  -DHPX_WITH_DYNAMIC_HPX_MAIN=Off -DBOOST_UNDERLYING_THREAD_LIBRARY=/usr/aarch64-linux-gnu/lib/libpthread.so  -DJEMALLOC_LIBRARY=/opt/cross/jemalloc/lib/libjemalloc.a  ..`
+
 * * You may get an error during compile in file hpx/hpx/util/plugin/detail/dll_dlopen.hpp
     If you do, add a missing include #include <linux/limits.h>
 * Clone AllScale API and AllScale runtime
 * Compile AllScale runtime `cmake -DCMAKE_C_COMPILER=/opt/cross/bin/aarch64-linux-gcc -DCMAKE_CXX_COMPILER=/opt/cross/bin/aarch64-linux-g++  -DHPX_DIR=/home/kdichev/hpx/build/lib/cmake/HPX/ -DALLSCALE_API_DIR=/home/kdichev/allscale_api ..`
 * * I currently don't get all binaries to compile (ipic3d doesn't compile with `fatal error: x86intrin.h: No such file or directory #include <x86intrin.h>`)
-
