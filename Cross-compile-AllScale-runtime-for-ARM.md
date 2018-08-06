@@ -17,22 +17,31 @@ Install it from your Debian/Ubuntu distro:
 * Download jemalloc and configure as:
 `../configure --host aarch64-linux-gnu --prefix=/opt/cross/jemalloc CC=aarch64-linux-gnu-gcc CXX=aarch64-linux-gnu-g++ ; sudo make install`
 * Download hwloc 1.11.3 (later hwloc is not binary compatible and will fail with HPX!) and cross-compile it for ARM:
-  `CC=aarch64-linux-gnu-gcc CXX=aarch64-linux-gnu-g++  ./configure --prefix=/opt/cross/hwloc --host=aarch64-unknown-linux-gnu ; sudo make install`
+  `CC=aarch64-linux-gnu-gcc CXX=aarch64-linux-gnu-g++  ./configure --prefix=/opt/cross/hwloc ; sudo make install`
 * Download and configure HPX to cross-compile:
 * * `git clone https://github.com/STEllAR-GROUP/hpx.git`
 * * Edit CMakeLists.txt for cross compilation to contain following lines:
 
-: set(CMAKE_SYSTEM_NAME Linux)
-: set(CMAKE_SYSTEM_PROCESSOR aarch64)
-: set(CMAKE_C_COMPILER aarch64-linux-gnu-gcc)
-: set(CMAKE_CXX_COMPILER aarch64-linux-gnu-g++)
-: set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -static")
-: set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM NEVER)
-: set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY)
-: set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
-: set(CMAKE_FIND_ROOT_PATH_MODE_PACKAGE ONLY)
+set(CMAKE_SYSTEM_NAME Linux)
 
-* * `cmake -DHWLOC_LIBRARY=/opt/cross/hwloc/lib/libhwloc.so  -DHWLOC_INCLUDE_DIR=/opt/cross/hwloc/include  -DHPX_WITH_GENERIC_CONTEXT_COROUTINES=On -DHPX_WITH_STATIC_LINKING=On -DHPX_WITH_FAULT_TOLERANCE=ON -DBOOST_DIR=/opt/cross/boost/ -DBOOST_ROOT=/opt/cross/boost -DHPX_WITH_MALLOC=jemalloc  -DHPX_WITH_DYNAMIC_HPX_MAIN=Off -DBOOST_UNDERLYING_THREAD_LIBRARY=/usr/aarch64-linux-gnu/lib/libpthread.so  -DJEMALLOC_LIBRARY=/opt/cross/jemalloc/lib/libjemalloc.a  ..`
+set(CMAKE_SYSTEM_PROCESSOR aarch64)
+
+set(CMAKE_C_COMPILER aarch64-linux-gnu-gcc)
+
+set(CMAKE_CXX_COMPILER aarch64-linux-gnu-g++)
+
+set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -static")
+
+set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM NEVER)
+
+set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY)
+
+set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
+
+set(CMAKE_FIND_ROOT_PATH_MODE_PACKAGE ONLY)
+
+
+* * Configure as `cmake -DHWLOC_LIBRARY=/opt/cross/hwloc/lib/libhwloc.so  -DHWLOC_INCLUDE_DIR=/opt/cross/hwloc/include  -DHPX_WITH_GENERIC_CONTEXT_COROUTINES=On -DHPX_WITH_STATIC_LINKING=On -DHPX_WITH_FAULT_TOLERANCE=ON -DBOOST_DIR=/opt/cross/boost/ -DBOOST_ROOT=/opt/cross/boost -DHPX_WITH_MALLOC=jemalloc  -DHPX_WITH_DYNAMIC_HPX_MAIN=Off -DBOOST_UNDERLYING_THREAD_LIBRARY=/usr/aarch64-linux-gnu/lib/libpthread.so  -DJEMALLOC_LIBRARY=/opt/cross/jemalloc/lib/libjemalloc.a  ..`
 
 * * You may get an error during compile in file hpx/hpx/util/plugin/detail/dll_dlopen.hpp
     If you do, add a missing include #include <linux/limits.h>
