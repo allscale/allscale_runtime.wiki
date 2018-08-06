@@ -1,8 +1,8 @@
 *  GCC cross-compiler for ARM:
 Install it from your Debian/Ubuntu distro:
 
-** gcc-aarch64-linux-gnu
-** g++-aarch64-linux-gnu
+  * gcc-aarch64-linux-gnu
+  * g++-aarch64-linux-gnu
 
 *  Cross compile HPX requirements:
 * *  Download Boost (1.67.0 used), and compile it as follows:
