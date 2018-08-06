@@ -6,7 +6,14 @@ Install it from your Debian/Ubuntu distro:
 
 *  Cross compile HPX requirements:
 * *  Download Boost (1.67.0 used), and compile it as follows:
-`sudo ./b2 install -a toolset=gcc-arm architecture=arm abi=aapcs address-model=64 -j20 --prefix=/opt/cross/boost`
+* * * modify user-project.jam to contain following:
+if ! gcc in [ feature.values <toolset> ]
+{
+        using gcc : arm : /usr/bin/aarch64-linux-gnu-g++ ;
+}
+
+
+* * * Then build Boost as follows `sudo ./b2 install -a toolset=gcc-arm architecture=arm abi=aapcs address-model=64 -j20 --prefix=/opt/cross/boost`
 * * Download hwloc 1.11.3 (later hwloc is not binary compatible and will fail with HPX!) and cross-compile it for ARM:
   `CC=/opt/cross/bin/aarch64-linux-gcc CXX=/opt/cross/bin/aarch64-linux-g++  ./configure --prefix=/opt/cross/hwloc --host=aarch64-unknown-linux-gnu ; sudo make install`
 * Download and configure HPX to cross-compile:
