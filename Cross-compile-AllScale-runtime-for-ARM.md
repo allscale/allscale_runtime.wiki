@@ -46,5 +46,5 @@ set(CMAKE_FIND_ROOT_PATH_MODE_PACKAGE ONLY)
 * * You may get an error during compile in file hpx/hpx/util/plugin/detail/dll_dlopen.hpp
     If you do, add a missing include #include <linux/limits.h>
 * Clone AllScale API and AllScale runtime
-* Compile AllScale runtime `cmake -DCMAKE_C_COMPILER=/opt/cross/bin/aarch64-linux-gcc -DCMAKE_CXX_COMPILER=/opt/cross/bin/aarch64-linux-g++  -DHPX_DIR=/home/kdichev/hpx/build/lib/cmake/HPX/ -DALLSCALE_API_DIR=/home/kdichev/allscale_api ..`
-* * I currently don't get all binaries to compile (ipic3d doesn't compile with `fatal error: x86intrin.h: No such file or directory #include <x86intrin.h>`)
+* * For AllScale runtime, add to the CMakeLists.txt the same as above for HPX.
+* * Compile AllScale runtime `cmake -DHPX_DIR=/home/kdichev/hpx/build/lib/cmake/HPX/  -DALLSCALE_API_DIR=/home/kdichev/allscale_api ..`
