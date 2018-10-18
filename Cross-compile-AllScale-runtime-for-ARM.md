@@ -20,28 +20,22 @@ Install it from your Debian/Ubuntu distro:
   `CC=aarch64-linux-gnu-gcc CXX=aarch64-linux-gnu-g++  ./configure --prefix=/opt/cross/hwloc ; sudo make install`
 * Download and configure HPX to cross-compile:
 * * `git clone https://github.com/STEllAR-GROUP/hpx.git`
-* * Edit CMakeLists.txt for cross compilation to contain following lines:
+* * Add a toolchain file:
 
 set(CMAKE_SYSTEM_NAME Linux)
-
 set(CMAKE_SYSTEM_PROCESSOR aarch64)
-
+set(CMAKE_SYSROOT /home/heller/suitable/sysroot)
+#set(CMAKE_STAGING_PREFIX /home/devel/stage)
+#set(tools /home/devel/gcc-4.7-linaro-rpi-gnueabihf)
 set(CMAKE_C_COMPILER aarch64-linux-gnu-gcc)
-
 set(CMAKE_CXX_COMPILER aarch64-linux-gnu-g++)
-
 set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -static")
-
 set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM NEVER)
+set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY NEVER)
+set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE NEVER)
+set(CMAKE_FIND_ROOT_PATH_MODE_PACKAGE NEVER)
 
-set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY)
-
-set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
-
-set(CMAKE_FIND_ROOT_PATH_MODE_PACKAGE ONLY)
-
-
-* * Configure as `cmake -DHWLOC_LIBRARY=/opt/cross/hwloc/lib/libhwloc.so  -DHWLOC_INCLUDE_DIR=/opt/cross/hwloc/include  -DHPX_WITH_GENERIC_CONTEXT_COROUTINES=On -DHPX_WITH_STATIC_LINKING=On -DHPX_WITH_FAULT_TOLERANCE=ON -DBOOST_DIR=/opt/cross/boost/ -DBOOST_ROOT=/opt/cross/boost -DHPX_WITH_MALLOC=jemalloc  -DHPX_WITH_DYNAMIC_HPX_MAIN=Off -DBOOST_UNDERLYING_THREAD_LIBRARY=/usr/aarch64-linux-gnu/lib/libpthread.so  -DJEMALLOC_LIBRARY=/opt/cross/jemalloc/lib/libjemalloc.a  ..`
+* * Configure as `cmake -DCMAKE_TOOLCHAIN_FILE=toolchain.txt -DHWLOC_LIBRARY=/opt/cross/hwloc/lib/libhwloc.so  -DHWLOC_INCLUDE_DIR=/opt/cross/hwloc/include  -DHPX_WITH_GENERIC_CONTEXT_COROUTINES=On -DHPX_WITH_STATIC_LINKING=On -DHPX_WITH_FAULT_TOLERANCE=ON -DBOOST_DIR=/opt/cross/boost/ -DBOOST_ROOT=/opt/cross/boost -DHPX_WITH_MALLOC=jemalloc  -DHPX_WITH_DYNAMIC_HPX_MAIN=Off -DBOOST_UNDERLYING_THREAD_LIBRARY=/usr/aarch64-linux-gnu/lib/libpthread.so  -DJEMALLOC_LIBRARY=/opt/cross/jemalloc/lib/libjemalloc.a  ..`
 
 * * You may get an error during compile in file hpx/hpx/util/plugin/detail/dll_dlopen.hpp
     If you do, add a missing include #include <linux/limits.h>
