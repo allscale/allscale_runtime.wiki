@@ -35,7 +35,7 @@ set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY NEVER)
 set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE NEVER)
 set(CMAKE_FIND_ROOT_PATH_MODE_PACKAGE NEVER)
 
-* * Configure as `cmake -DCMAKE_TOOLCHAIN_FILE=toolchain.txt -DHWLOC_LIBRARY=/opt/cross/hwloc/lib/libhwloc.so  -DHWLOC_INCLUDE_DIR=/opt/cross/hwloc/include  -DHPX_WITH_GENERIC_CONTEXT_COROUTINES=On -DHPX_WITH_STATIC_LINKING=On -DHPX_WITH_FAULT_TOLERANCE=ON -DBOOST_DIR=/opt/cross/boost/ -DBOOST_ROOT=/opt/cross/boost -DHPX_WITH_MALLOC=jemalloc  -DHPX_WITH_DYNAMIC_HPX_MAIN=Off -DBOOST_UNDERLYING_THREAD_LIBRARY=/usr/aarch64-linux-gnu/lib/libpthread.so  -DJEMALLOC_LIBRARY=/opt/cross/jemalloc/lib/libjemalloc.a  ..`
+* * Configure as `cmake -DCMAKE_TOOLCHAIN_FILE=toolchain.txt -DHWLOC_LIBRARY=/opt/cross/hwloc/lib/libhwloc.so  -DHWLOC_INCLUDE_DIR=/opt/cross/hwloc/include  -DHPX_WITH_GENERIC_CONTEXT_COROUTINES=On -DHPX_WITH_STATIC_LINKING=On -DHPX_WITH_FAULT_TOLERANCE=ON -DBOOST_DIR=/opt/cross/boost/ -DHPX_WITH_THREAD_IDLE_RATES=ON -DBOOST_ROOT=/opt/cross/boost -DHPX_WITH_MALLOC=jemalloc  -DHPX_WITH_DYNAMIC_HPX_MAIN=Off -DBOOST_UNDERLYING_THREAD_LIBRARY=/usr/aarch64-linux-gnu/lib/libpthread.so  -DJEMALLOC_LIBRARY=/opt/cross/jemalloc/lib/libjemalloc.a  ..`
 
 * * You may get an error during compile in file hpx/hpx/util/plugin/detail/dll_dlopen.hpp
     If you do, add a missing include #include <linux/limits.h>
