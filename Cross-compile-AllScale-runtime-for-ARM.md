@@ -41,4 +41,4 @@ set(CMAKE_FIND_ROOT_PATH_MODE_PACKAGE NEVER)
     If you do, add a missing include #include <linux/limits.h>
 * Clone AllScale API and AllScale runtime
 * * For AllScale runtime, add to the CMakeLists.txt the same as above for HPX.
-* * Compile AllScale runtime `cmake -DHPX_DIR=/home/kdichev/hpx/build/lib/cmake/HPX/  -DALLSCALE_API_DIR=/home/kdichev/allscale_api ..`
+* * Compile AllScale runtime `cmake -DCMAKE_TOOLCHAIN_FILE=<URL to the same toolchain.txt> -DHPX_DIR=/home/kdichev/hpx/build/lib/cmake/HPX/  -DCMAKE_DISABLE_FIND_PACKAGE_CPUFREQ=TRUE -DALLSCALE_API_DIR=/home/kdichev/allscale_api ..`
